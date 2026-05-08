@@ -1,0 +1,391 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .nav-tab { padding: 6px 14px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; font-size: 13px; cursor: pointer; color: var(--color-text-secondary); transition: all 0.15s; }
+  .nav-tab.active { background: #185FA5; color: white; border-color: #185FA5; }
+  .nav-tab:hover:not(.active) { background: var(--color-background-secondary); }
+  .page { display: none; }
+  .page.active { display: block; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--color-background-primary); border-bottom: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0; }
+  .topbar-brand { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; color: #185FA5; }
+  .topbar-nav { display: flex; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--border-radius-md); font-size: 13px; cursor: pointer; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); }
+  .btn-primary { background: #185FA5; color: white; border-color: #185FA5; }
+  .btn-outline-primary { border-color: #185FA5; color: #185FA5; }
+  .btn-sm { padding: 4px 10px; font-size: 12px; }
+  .screen { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); overflow: hidden; }
+  .screen-body { padding: 16px; }
+  .hero { background: #185FA5; color: white; border-radius: var(--border-radius-lg); padding: 32px 24px; text-align: center; margin-bottom: 16px; }
+  .hero h1 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+  .hero p { font-size: 13px; opacity: 0.85; margin-bottom: 20px; }
+  .hero-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .hero-btn-white { background: white; color: #185FA5; border: none; border-radius: var(--border-radius-md); padding: 8px 20px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .hero-btn-outline { border: 1.5px solid white; color: white; background: transparent; border-radius: var(--border-radius-md); padding: 8px 20px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .step-card { background: var(--color-background-primary); border-radius: var(--border-radius-lg); padding: 14px; text-align: center; border: 0.5px solid var(--color-border-tertiary); }
+  .step-icon { width: 36px; height: 36px; border-radius: 50%; background: #E6F1FB; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-size: 16px; color: #185FA5; }
+  .step-num { font-size: 10px; font-weight: 500; color: #185FA5; letter-spacing: 0.05em; margin-bottom: 3px; }
+  .step-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+  .step-desc { font-size: 11px; color: var(--color-text-secondary); }
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .feature-card { background: var(--color-background-primary); border-radius: var(--border-radius-lg); padding: 14px; border: 0.5px solid var(--color-border-tertiary); display: flex; gap: 10px; align-items: flex-start; }
+  .feature-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
+  .feature-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+  .feature-desc { font-size: 11px; color: var(--color-text-secondary); }
+  .card { background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 20px; margin-bottom: 12px; }
+  .form-label { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 4px; display: block; }
+  .form-input { width: 100%; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; font-size: 13px; background: var(--color-background-primary); color: var(--color-text-primary); }
+  .form-input:focus { outline: none; border-color: #185FA5; }
+  .form-group { margin-bottom: 12px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card { background: var(--color-background-primary); border-radius: var(--border-radius-lg); padding: 14px; border: 0.5px solid var(--color-border-tertiary); border-left-width: 3px; }
+  .stat-label { font-size: 10px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .stat-val { font-size: 18px; font-weight: 500; }
+  .quick-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .ql-btn { border-radius: var(--border-radius-lg); padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 0.5px solid var(--color-border-tertiary); cursor: pointer; font-size: 11px; font-weight: 500; background: var(--color-background-primary); color: var(--color-text-primary); }
+  .ql-btn.primary { background: #185FA5; color: white; border-color: #185FA5; }
+  .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 500; }
+  .badge-green { background: #EAF3DE; color: #3B6D11; }
+  .badge-yellow { background: #FAEEDA; color: #854F0B; }
+  .badge-blue { background: #E6F1FB; color: #185FA5; }
+  .badge-red { background: #FCEBEB; color: #A32D2D; }
+  .admin-layout { display: grid; grid-template-columns: 160px 1fr; gap: 0; min-height: 500px; }
+  .sidebar { background: #0C447C; color: white; border-radius: 0 0 0 var(--border-radius-lg); padding: 16px 0; }
+  .sidebar-brand { padding: 0 16px 16px; font-size: 14px; font-weight: 500; border-bottom: 0.5px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 8px; }
+  .sidebar-item { padding: 9px 16px; font-size: 12px; display: flex; align-items: center; gap: 8px; cursor: pointer; color: rgba(255,255,255,0.75); }
+  .sidebar-item.active { background: rgba(255,255,255,0.1); color: white; border-left: 2px solid white; }
+  .admin-content { padding: 16px; }
+  .admin-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .admin-stat { background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 14px; text-align: center; }
+  .admin-stat-icon { font-size: 20px; margin-bottom: 4px; }
+  .admin-stat-num { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .admin-stat-label { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+  .table-wrap { background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); overflow: hidden; }
+  .table-head { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 80px; padding: 10px 14px; background: var(--color-background-secondary); font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+  .table-row { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 80px; padding: 10px 14px; border-top: 0.5px solid var(--color-border-tertiary); align-items: center; font-size: 12px; }
+  .table-row:hover { background: var(--color-background-secondary); }
+  .page-title { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .page-sub { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 16px; }
+  .progress-bar { background: var(--color-background-secondary); border-radius: 99px; height: 8px; margin: 6px 0 3px; overflow: hidden; }
+  .progress-fill { background: #185FA5; height: 100%; border-radius: 99px; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .detail-section { background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 16px; }
+  .detail-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px; }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-key { color: var(--color-text-secondary); }
+  .detail-val { font-weight: 500; color: var(--color-text-primary); }
+  .avatar { width: 60px; height: 60px; border-radius: 50%; background: #B5D4F4; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500; color: #0C447C; }
+  .doc-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); margin-bottom: 6px; font-size: 12px; }
+</style>
+
+<div style="padding: 0 0 16px;">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('beranda')"><i class="ti ti-home" aria-hidden="true"></i> Beranda</button>
+    <button class="nav-tab" onclick="showPage('login')"><i class="ti ti-login" aria-hidden="true"></i> Login</button>
+    <button class="nav-tab" onclick="showPage('register')"><i class="ti ti-user-plus" aria-hidden="true"></i> Daftar</button>
+    <button class="nav-tab" onclick="showPage('dashboard-siswa')"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard Siswa</button>
+    <button class="nav-tab" onclick="showPage('form-pendaftaran')"><i class="ti ti-file-text" aria-hidden="true"></i> Formulir</button>
+    <button class="nav-tab" onclick="showPage('admin-dashboard')"><i class="ti ti-shield" aria-hidden="true"></i> Admin</button>
+    <button class="nav-tab" onclick="showPage('admin-pendaftar')"><i class="ti ti-users" aria-hidden="true"></i> Pendaftar</button>
+    <button class="nav-tab" onclick="showPage('admin-detail')"><i class="ti ti-id" aria-hidden="true"></i> Detail Siswa</button>
+  </div>
+
+  <!-- BERANDA -->
+  <div id="page-beranda" class="page active screen">
+    <div class="topbar">
+      <div class="topbar-brand"><i class="ti ti-school" aria-hidden="true" style="font-size:20px;"></i> PPDB Online</div>
+      <div class="topbar-nav">
+        <button class="btn btn-outline-primary btn-sm">Masuk</button>
+        <button class="btn btn-primary btn-sm">Daftar</button>
+      </div>
+    </div>
+    <div class="screen-body">
+      <div class="hero">
+        <i class="ti ti-school" style="font-size:40px; display:block; margin-bottom:10px; opacity:0.9;" aria-hidden="true"></i>
+        <h1>Penerimaan Peserta Didik Baru</h1>
+        <p>Daftar secara online dengan mudah, cepat, dan transparan. Pantau status pendaftaran kapan saja melalui akun pribadi Anda.</p>
+        <div class="hero-btns">
+          <button class="hero-btn-white"><i class="ti ti-user-plus" aria-hidden="true"></i> Daftar Sekarang</button>
+          <button class="hero-btn-outline"><i class="ti ti-login" aria-hidden="true"></i> Masuk Akun</button>
+        </div>
+      </div>
+      <p style="text-align:center; font-size:14px; font-weight:500; color:var(--color-text-primary); margin-bottom:12px;">Alur Pendaftaran</p>
+      <div class="step-grid">
+        <div class="step-card"><div class="step-icon"><i class="ti ti-user-plus" aria-hidden="true"></i></div><div class="step-num">LANGKAH 1</div><div class="step-title">Buat Akun</div><div class="step-desc">Daftarkan email dan password Anda</div></div>
+        <div class="step-card"><div class="step-icon"><i class="ti ti-file-pencil" aria-hidden="true"></i></div><div class="step-num">LANGKAH 2</div><div class="step-title">Isi Formulir</div><div class="step-desc">Lengkapi data diri dan orang tua</div></div>
+        <div class="step-card"><div class="step-icon"><i class="ti ti-upload" aria-hidden="true"></i></div><div class="step-num">LANGKAH 3</div><div class="step-title">Upload Dokumen</div><div class="step-desc">Unggah ijazah, KK, dan foto</div></div>
+        <div class="step-card"><div class="step-icon"><i class="ti ti-bell" aria-hidden="true"></i></div><div class="step-num">LANGKAH 4</div><div class="step-title">Cek Pengumuman</div><div class="step-desc">Pantau status penerimaan di akun</div></div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card"><div class="feature-icon" style="background:#EAF3DE; color:#3B6D11;"><i class="ti ti-clock" aria-hidden="true"></i></div><div><div class="feature-title">Hemat Waktu</div><div class="feature-desc">Daftar dari rumah tanpa antri di sekolah.</div></div></div>
+        <div class="feature-card"><div class="feature-icon" style="background:#EEEDFE; color:#534AB7;"><i class="ti ti-lock" aria-hidden="true"></i></div><div><div class="feature-title">Data Aman & Privat</div><div class="feature-desc">Status penerimaan hanya bisa dilihat Anda.</div></div></div>
+        <div class="feature-card"><div class="feature-icon" style="background:#FAEEDA; color:#854F0B;"><i class="ti ti-credit-card" aria-hidden="true"></i></div><div><div class="feature-title">Bayar Online</div><div class="feature-desc">Konfirmasi via virtual akun bank.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="page-login" class="page screen" style="max-width:440px; margin:0 auto;">
+    <div class="topbar">
+      <div class="topbar-brand"><i class="ti ti-school" aria-hidden="true" style="font-size:20px;"></i> PPDB Online</div>
+    </div>
+    <div class="screen-body">
+      <div class="card" style="margin-bottom:0;">
+        <div style="text-align:center; margin-bottom:20px;">
+          <i class="ti ti-school" style="font-size:36px; color:#185FA5; display:block; margin-bottom:8px;" aria-hidden="true"></i>
+          <p class="page-title" style="margin-bottom:2px;">Masuk Akun</p>
+          <p style="font-size:12px; color:var(--color-text-secondary);">PPDB Online</p>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="email@contoh.com" value=""></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;"><input type="checkbox" id="rem"><label for="rem" style="font-size:12px; color:var(--color-text-secondary);">Ingat saya</label></div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;"><i class="ti ti-login" aria-hidden="true"></i> Masuk</button>
+        <p style="text-align:center; font-size:12px; color:var(--color-text-secondary); margin-top:14px;">Belum punya akun? <span style="color:#185FA5; cursor:pointer;" onclick="showPage('register')">Daftar di sini</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER -->
+  <div id="page-register" class="page screen" style="max-width:440px; margin:0 auto;">
+    <div class="topbar">
+      <div class="topbar-brand"><i class="ti ti-school" aria-hidden="true" style="font-size:20px;"></i> PPDB Online</div>
+    </div>
+    <div class="screen-body">
+      <div class="card" style="margin-bottom:0;">
+        <div style="text-align:center; margin-bottom:20px;">
+          <i class="ti ti-user-plus" style="font-size:36px; color:#185FA5; display:block; margin-bottom:8px;" aria-hidden="true"></i>
+          <p class="page-title" style="margin-bottom:2px;">Buat Akun</p>
+          <p style="font-size:12px; color:var(--color-text-secondary);">Daftarkan akun untuk memulai pendaftaran</p>
+        </div>
+        <div class="form-group"><label class="form-label">Nama Lengkap</label><input class="form-input" placeholder="Nama sesuai dokumen resmi"></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="email@contoh.com"></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="Minimal 8 karakter"></div>
+        <div class="form-group"><label class="form-label">Konfirmasi Password</label><input class="form-input" type="password" placeholder="Ulangi password"></div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;"><i class="ti ti-user-plus" aria-hidden="true"></i> Buat Akun</button>
+        <p style="text-align:center; font-size:12px; color:var(--color-text-secondary); margin-top:14px;">Sudah punya akun? <span style="color:#185FA5; cursor:pointer;" onclick="showPage('login')">Masuk di sini</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SISWA -->
+  <div id="page-dashboard-siswa" class="page screen">
+    <div class="topbar">
+      <div class="topbar-brand"><i class="ti ti-school" aria-hidden="true" style="font-size:20px;"></i> PPDB Online</div>
+      <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:12px; color:var(--color-text-secondary);">Ahmad Fauzi</span><div style="width:28px; height:28px; border-radius:50%; background:#B5D4F4; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:500; color:#0C447C;">AF</div></div>
+    </div>
+    <div class="screen-body">
+      <div style="margin-bottom:16px;"><p class="page-title">Halo, Ahmad Fauzi 👋</p><p style="font-size:13px; color:var(--color-text-secondary);">Selamat datang di portal PPDB Online</p></div>
+      <div class="stat-grid">
+        <div class="stat-card" style="border-left-color:#1D9E75;"><div class="stat-label">Verifikasi Berkas</div><div class="stat-val" style="color:#0F6E56;">Diverifikasi</div></div>
+        <div class="stat-card" style="border-left-color:#185FA5;"><div class="stat-label">Status Penerimaan</div><div class="stat-val" style="color:#185FA5;">Dalam Seleksi</div></div>
+        <div class="stat-card" style="border-left-color:var(--color-border-tertiary);"><div class="stat-label">Pembayaran</div><div class="stat-val" style="color:var(--color-text-secondary);">Belum Dibayar</div></div>
+      </div>
+      <div class="quick-links">
+        <button class="ql-btn primary"><i class="ti ti-search" style="font-size:18px;" aria-hidden="true"></i>Lihat Status</button>
+        <button class="ql-btn"><i class="ti ti-upload" style="font-size:18px; color:#185FA5;" aria-hidden="true"></i>Upload Dokumen</button>
+        <button class="ql-btn"><i class="ti ti-credit-card" style="font-size:18px; color:#1D9E75;" aria-hidden="true"></i>Pembayaran</button>
+        <button class="ql-btn"><i class="ti ti-receipt" style="font-size:18px; color:#3B6D11;" aria-hidden="true"></i>Bukti Bayar</button>
+      </div>
+      <div class="card">
+        <div class="form-title"><i class="ti ti-folder-open" style="color:#185FA5;" aria-hidden="true"></i> Dokumen Diunggah</div>
+        <div class="doc-item"><span style="color:var(--color-text-primary);">Ijazah SMP</span><span class="badge badge-green">Valid</span></div>
+        <div class="doc-item"><span style="color:var(--color-text-primary);">Kartu Keluarga</span><span class="badge badge-yellow">Menunggu Review</span></div>
+        <div class="doc-item"><span style="color:var(--color-text-primary);">Pas Foto</span><span class="badge badge-green">Valid</span></div>
+        <div class="doc-item"><span style="color:var(--color-text-primary);">Akte Kelahiran</span><span class="badge badge-red">Ditolak</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMULIR PENDAFTARAN -->
+  <div id="page-form-pendaftaran" class="page screen">
+    <div class="topbar">
+      <div class="topbar-brand"><i class="ti ti-school" aria-hidden="true" style="font-size:20px;"></i> PPDB Online</div>
+    </div>
+    <div class="screen-body" style="max-width:600px; margin:0 auto;">
+      <div style="margin-bottom:16px;"><p class="page-title">Formulir Pendaftaran</p><p style="font-size:13px; color:var(--color-text-secondary);">Isi semua data dengan benar sesuai dokumen resmi</p></div>
+      <div class="card">
+        <div class="form-title"><i class="ti ti-user" style="color:#185FA5;" aria-hidden="true"></i> Data Diri Calon Siswa</div>
+        <div class="form-group"><label class="form-label">Nama Lengkap <span style="color:#E24B4A;">*</span></label><input class="form-input" placeholder="Nama lengkap sesuai dokumen"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">NISN <span style="color:#E24B4A;">*</span></label><input class="form-input" placeholder="10 digit angka"></div>
+          <div class="form-group"><label class="form-label">Jenis Kelamin <span style="color:#E24B4A;">*</span></label><select class="form-input"><option>-- Pilih --</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Tempat Lahir <span style="color:#E24B4A;">*</span></label><input class="form-input" placeholder="Kota/Kabupaten"></div>
+          <div class="form-group"><label class="form-label">Tanggal Lahir <span style="color:#E24B4A;">*</span></label><input class="form-input" type="date"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Asal Sekolah (SMP) <span style="color:#E24B4A;">*</span></label><input class="form-input" placeholder="Nama sekolah asal"></div>
+        <div class="form-group"><label class="form-label">Alamat Lengkap <span style="color:#E24B4A;">*</span></label><textarea class="form-input" rows="2" placeholder="Alamat lengkap sesuai KK"></textarea></div>
+        <div class="form-group"><label class="form-label">Pas Foto <span style="color:#E24B4A;">*</span></label><div style="border: 1.5px dashed var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 16px; text-align:center; color:var(--color-text-secondary); font-size:12px;"><i class="ti ti-photo" style="font-size:24px; display:block; margin-bottom:6px;" aria-hidden="true"></i>Klik untuk upload foto<br><span style="font-size:11px;">JPG/PNG, maks. 2MB</span></div></div>
+      </div>
+      <div class="card">
+        <div class="form-title"><i class="ti ti-users" style="color:#185FA5;" aria-hidden="true"></i> Data Orang Tua / Wali</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Nama Ayah <span style="color:#E24B4A;">*</span></label><input class="form-input" placeholder="Nama lengkap ayah"></div>
+          <div class="form-group"><label class="form-label">Nama Ibu <span style="color:#E24B4A;">*</span></label><input class="form-input" placeholder="Nama lengkap ibu"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Pekerjaan Ayah</label><input class="form-input" placeholder="Pekerjaan"></div>
+          <div class="form-group"><label class="form-label">No. Telepon <span style="color:#E24B4A;">*</span></label><input class="form-input" placeholder="08xxxxxxxxxx"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Alamat Orang Tua</label><textarea class="form-input" rows="2" placeholder="Kosongkan jika sama dengan alamat siswa"></textarea></div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn">Batal</button>
+        <button class="btn btn-primary"><i class="ti ti-send" aria-hidden="true"></i> Simpan Pendaftaran</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="page-admin-dashboard" class="page screen">
+    <div class="topbar">
+      <div class="topbar-brand"><i class="ti ti-shield" aria-hidden="true" style="font-size:20px;"></i> PPDB Admin</div>
+      <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:12px; color:var(--color-text-secondary);">Administrator</span><div style="width:28px; height:28px; border-radius:50%; background:#E6F1FB; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:500; color:#0C447C;">AD</div></div>
+    </div>
+    <div class="admin-layout">
+      <div class="sidebar">
+        <div class="sidebar-brand"><i class="ti ti-school" aria-hidden="true"></i> PPDB</div>
+        <div class="sidebar-item active" style="margin-top:8px;"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</div>
+        <div class="sidebar-item" onclick="showPage('admin-pendaftar')"><i class="ti ti-users" aria-hidden="true"></i> Pendaftar</div>
+        <div class="sidebar-item"><i class="ti ti-credit-card" aria-hidden="true"></i> Pembayaran</div>
+        <div class="sidebar-item"><i class="ti ti-adjustments" aria-hidden="true"></i> Kuota</div>
+      </div>
+      <div class="admin-content">
+        <div style="margin-bottom:14px;"><p style="font-size:16px; font-weight:500; color:var(--color-text-primary);">Dashboard</p></div>
+        <div class="admin-stat-grid">
+          <div class="admin-stat"><div class="admin-stat-icon" style="color:#185FA5;"><i class="ti ti-users" aria-hidden="true"></i></div><div class="admin-stat-num">128</div><div class="admin-stat-label">Total Pendaftar</div></div>
+          <div class="admin-stat"><div class="admin-stat-icon" style="color:#BA7517;"><i class="ti ti-clock" aria-hidden="true"></i></div><div class="admin-stat-num">47</div><div class="admin-stat-label">Menunggu Seleksi</div></div>
+          <div class="admin-stat"><div class="admin-stat-icon" style="color:#1D9E75;"><i class="ti ti-circle-check" aria-hidden="true"></i></div><div class="admin-stat-num">61</div><div class="admin-stat-label">Diterima</div></div>
+          <div class="admin-stat"><div class="admin-stat-icon" style="color:#E24B4A;"><i class="ti ti-circle-x" aria-hidden="true"></i></div><div class="admin-stat-num">12</div><div class="admin-stat-label">Tidak Diterima</div></div>
+          <div class="admin-stat"><div class="admin-stat-icon" style="color:#534AB7;"><i class="ti ti-file-question" aria-hidden="true"></i></div><div class="admin-stat-num">8</div><div class="admin-stat-label">Belum Diverifikasi</div></div>
+          <div class="admin-stat"><div class="admin-stat-icon" style="color:#993C1D;"><i class="ti ti-credit-card" aria-hidden="true"></i></div><div class="admin-stat-num">15</div><div class="admin-stat-label">Bayar Menunggu</div></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="card" style="margin-bottom:0;">
+            <div class="form-title" style="font-size:13px;"><i class="ti ti-adjustments-horizontal" style="color:#185FA5;" aria-hidden="true"></i> Kuota 2025/2026</div>
+            <div style="display:flex; align-items:baseline; gap:6px; margin-bottom:4px;"><span style="font-size:26px; font-weight:500; color:#185FA5;">61</span><span style="font-size:13px; color:var(--color-text-secondary);">/ 100 siswa</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:61%;"></div></div>
+            <p style="font-size:11px; color:var(--color-text-secondary);">61% terisi — sisa 39 kursi</p>
+            <div style="margin-top:10px;"><span style="font-size:12px; color:#185FA5; cursor:pointer;">Kelola Kuota <i class="ti ti-arrow-right" aria-hidden="true"></i></span></div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="form-title" style="font-size:13px;"><i class="ti ti-history" style="color:#185FA5;" aria-hidden="true"></i> Pendaftar Terbaru</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:0.5px solid var(--color-border-tertiary); font-size:12px;"><div><div style="font-weight:500;">Budi Santoso</div><div style="color:var(--color-text-secondary); font-size:11px;">SMP N 5 Bandung</div></div><span class="badge badge-blue">Seleksi</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:0.5px solid var(--color-border-tertiary); font-size:12px;"><div><div style="font-weight:500;">Siti Rahayu</div><div style="color:var(--color-text-secondary); font-size:11px;">SMP Muhammadiyah 2</div></div><span class="badge badge-green">Diterima</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; font-size:12px;"><div><div style="font-weight:500;">Reza Pratama</div><div style="color:var(--color-text-secondary); font-size:11px;">SMP N 12 Bandung</div></div><span class="badge badge-yellow">Menunggu</span></div>
+            <div style="margin-top:10px;"><span style="font-size:12px; color:#185FA5; cursor:pointer;" onclick="showPage('admin-pendaftar')">Lihat semua <i class="ti ti-arrow-right" aria-hidden="true"></i></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PENDAFTAR LIST -->
+  <div id="page-admin-pendaftar" class="page screen">
+    <div class="topbar">
+      <div class="topbar-brand"><i class="ti ti-shield" aria-hidden="true" style="font-size:20px;"></i> PPDB Admin</div>
+    </div>
+    <div class="admin-layout">
+      <div class="sidebar">
+        <div class="sidebar-brand"><i class="ti ti-school" aria-hidden="true"></i> PPDB</div>
+        <div class="sidebar-item" onclick="showPage('admin-dashboard')" style="margin-top:8px;"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</div>
+        <div class="sidebar-item active"><i class="ti ti-users" aria-hidden="true"></i> Pendaftar</div>
+        <div class="sidebar-item"><i class="ti ti-credit-card" aria-hidden="true"></i> Pembayaran</div>
+        <div class="sidebar-item"><i class="ti ti-adjustments" aria-hidden="true"></i> Kuota</div>
+      </div>
+      <div class="admin-content">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+          <p style="font-size:16px; font-weight:500; color:var(--color-text-primary);">Daftar Pendaftar</p>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input class="form-input" placeholder="Cari nama / NISN..." style="width:180px; padding:6px 10px; font-size:12px;">
+            <select class="form-input" style="width:130px; padding:6px 10px; font-size:12px;"><option>Semua Status</option><option>Diterima</option><option>Tidak Diterima</option><option>Seleksi</option></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-head"><span>Nama Siswa</span><span>Asal Sekolah</span><span>Verifikasi</span><span>Status</span><span>Aksi</span></div>
+          <div class="table-row"><div><div style="font-weight:500;">Ahmad Fauzi</div><div style="font-size:11px; color:var(--color-text-secondary);">NISN: 1234567890</div></div><span>SMP N 1 Bandung</span><span class="badge badge-green">Verified</span><span class="badge badge-blue">Seleksi</span><button class="btn btn-sm" onclick="showPage('admin-detail')"><i class="ti ti-eye" aria-hidden="true"></i></button></div>
+          <div class="table-row"><div><div style="font-weight:500;">Siti Rahayu</div><div style="font-size:11px; color:var(--color-text-secondary);">NISN: 0987654321</div></div><span>SMP Muhammadiyah 2</span><span class="badge badge-green">Verified</span><span class="badge badge-green">Diterima</span><button class="btn btn-sm" onclick="showPage('admin-detail')"><i class="ti ti-eye" aria-hidden="true"></i></button></div>
+          <div class="table-row"><div><div style="font-weight:500;">Budi Santoso</div><div style="font-size:11px; color:var(--color-text-secondary);">NISN: 1122334455</div></div><span>SMP N 5 Bandung</span><span class="badge badge-yellow">Menunggu</span><span class="badge badge-blue">Seleksi</span><button class="btn btn-sm" onclick="showPage('admin-detail')"><i class="ti ti-eye" aria-hidden="true"></i></button></div>
+          <div class="table-row"><div><div style="font-weight:500;">Dewi Lestari</div><div style="font-size:11px; color:var(--color-text-secondary);">NISN: 5566778899</div></div><span>SMP N 8 Bandung</span><span class="badge badge-red">Ditolak</span><span class="badge badge-red">Tidak Diterima</span><button class="btn btn-sm" onclick="showPage('admin-detail')"><i class="ti ti-eye" aria-hidden="true"></i></button></div>
+          <div class="table-row"><div><div style="font-weight:500;">Reza Pratama</div><div style="font-size:11px; color:var(--color-text-secondary);">NISN: 6677889900</div></div><span>SMP Islam Al-Azhar</span><span class="badge badge-yellow">Menunggu</span><span class="badge badge-blue">Seleksi</span><button class="btn btn-sm" onclick="showPage('admin-detail')"><i class="ti ti-eye" aria-hidden="true"></i></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DETAIL PENDAFTAR -->
+  <div id="page-admin-detail" class="page screen">
+    <div class="topbar">
+      <div class="topbar-brand"><i class="ti ti-shield" aria-hidden="true" style="font-size:20px;"></i> PPDB Admin</div>
+    </div>
+    <div class="admin-layout">
+      <div class="sidebar">
+        <div class="sidebar-brand"><i class="ti ti-school" aria-hidden="true"></i> PPDB</div>
+        <div class="sidebar-item" onclick="showPage('admin-dashboard')" style="margin-top:8px;"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</div>
+        <div class="sidebar-item active"><i class="ti ti-users" aria-hidden="true"></i> Pendaftar</div>
+        <div class="sidebar-item"><i class="ti ti-credit-card" aria-hidden="true"></i> Pembayaran</div>
+        <div class="sidebar-item"><i class="ti ti-adjustments" aria-hidden="true"></i> Kuota</div>
+      </div>
+      <div class="admin-content">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+          <button class="btn btn-sm" onclick="showPage('admin-pendaftar')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Kembali</button>
+          <p style="font-size:16px; font-weight:500; color:var(--color-text-primary);">Detail Pendaftar</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px; background:var(--color-background-primary); border-radius:var(--border-radius-lg); border:0.5px solid var(--color-border-tertiary); padding:14px;">
+          <div class="avatar">AF</div>
+          <div>
+            <p style="font-size:16px; font-weight:500; color:var(--color-text-primary); margin-bottom:2px;">Ahmad Fauzi</p>
+            <p style="font-size:12px; color:var(--color-text-secondary); margin-bottom:6px;">NISN: 1234567890 · SMP N 1 Bandung</p>
+            <div style="display:flex; gap:6px;"><span class="badge badge-green">Diverifikasi</span><span class="badge badge-blue">Dalam Seleksi</span></div>
+          </div>
+          <div style="margin-left:auto; display:flex; gap:8px;">
+            <button class="btn btn-sm" style="color:#1D9E75; border-color:#1D9E75;"><i class="ti ti-circle-check" aria-hidden="true"></i> Terima</button>
+            <button class="btn btn-sm" style="color:#E24B4A; border-color:#E24B4A;"><i class="ti ti-circle-x" aria-hidden="true"></i> Tolak</button>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-section">
+            <p style="font-size:13px; font-weight:500; color:var(--color-text-primary); margin-bottom:10px; display:flex; align-items:center; gap:6px;"><i class="ti ti-user" style="color:#185FA5;" aria-hidden="true"></i> Data Diri</p>
+            <div class="detail-row"><span class="detail-key">Nama Lengkap</span><span class="detail-val">Ahmad Fauzi</span></div>
+            <div class="detail-row"><span class="detail-key">NISN</span><span class="detail-val">1234567890</span></div>
+            <div class="detail-row"><span class="detail-key">Jenis Kelamin</span><span class="detail-val">Laki-laki</span></div>
+            <div class="detail-row"><span class="detail-key">Tempat / Tgl Lahir</span><span class="detail-val">Bandung, 12 Mar 2010</span></div>
+            <div class="detail-row"><span class="detail-key">Asal Sekolah</span><span class="detail-val">SMP N 1 Bandung</span></div>
+            <div class="detail-row"><span class="detail-key">Alamat</span><span class="detail-val">Jl. Merdeka No. 10, Bandung</span></div>
+          </div>
+          <div class="detail-section">
+            <p style="font-size:13px; font-weight:500; color:var(--color-text-primary); margin-bottom:10px; display:flex; align-items:center; gap:6px;"><i class="ti ti-users" style="color:#185FA5;" aria-hidden="true"></i> Data Orang Tua</p>
+            <div class="detail-row"><span class="detail-key">Nama Ayah</span><span class="detail-val">Hendra Fauzi</span></div>
+            <div class="detail-row"><span class="detail-key">Nama Ibu</span><span class="detail-val">Sari Wulandari</span></div>
+            <div class="detail-row"><span class="detail-key">Pekerjaan Ayah</span><span class="detail-val">Wiraswasta</span></div>
+            <div class="detail-row"><span class="detail-key">No. Telepon</span><span class="detail-val">0812-3456-7890</span></div>
+            <p style="font-size:13px; font-weight:500; color:var(--color-text-primary); margin:12px 0 10px; display:flex; align-items:center; gap:6px;"><i class="ti ti-files" style="color:#185FA5;" aria-hidden="true"></i> Dokumen</p>
+            <div class="doc-item"><span>Ijazah SMP</span><div style="display:flex; gap:4px;"><span class="badge badge-green">Valid</span><button class="btn btn-sm"><i class="ti ti-eye" aria-hidden="true"></i></button></div></div>
+            <div class="doc-item"><span>Kartu Keluarga</span><div style="display:flex; gap:4px;"><span class="badge badge-yellow">Review</span><button class="btn btn-sm"><i class="ti ti-eye" aria-hidden="true"></i></button></div></div>
+            <div class="doc-item"><span>Pas Foto</span><div style="display:flex; gap:4px;"><span class="badge badge-green">Valid</span><button class="btn btn-sm"><i class="ti ti-eye" aria-hidden="true"></i></button></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const tabMap = {
+    'beranda': 0, 'login': 1, 'register': 2,
+    'dashboard-siswa': 3, 'form-pendaftaran': 4,
+    'admin-dashboard': 5, 'admin-pendaftar': 6, 'admin-detail': 7
+  };
+  const tabs = document.querySelectorAll('.nav-tab');
+  if (tabMap[id] !== undefined) tabs[tabMap[id]].classList.add('active');
+}
+</script>
